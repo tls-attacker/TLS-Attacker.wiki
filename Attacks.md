@@ -6,6 +6,7 @@ In the following, we will assume the commands are executed from the `Attacks/tar
 
 ```bash
 $ java -jar Attacks-1.0-SNAPSHOT-jar-with-dependencies.jar bleichenbacher_test 
+```
 
 # Invalid Curve Attack
 
