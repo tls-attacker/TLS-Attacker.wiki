@@ -27,11 +27,6 @@ A simple ECDHE RSA protocol flow definition would look like this:
     <protocolMessages>
         <ClientHello>
             <messageIssuer>CLIENT</messageIssuer>
-            <extensions>
-                <HeartbeatExtension>
-                    <heartbeatModeConfig>PEER_ALLOWED_TO_SEND</heartbeatModeConfig>
-                </HeartbeatExtension>
-            </extensions>
             <supportedCompressionMethods>
                 <CompressionMethod>NULL</CompressionMethod>
             </supportedCompressionMethods>
@@ -78,11 +73,6 @@ If you want to duplicate a specific insert specific message, for example insert 
     <protocolMessages>
         <ClientHello>
             <messageIssuer>CLIENT</messageIssuer>
-            <extensions>
-                <HeartbeatExtension>
-                    <heartbeatModeConfig>PEER_ALLOWED_TO_SEND</heartbeatModeConfig>
-                </HeartbeatExtension>
-            </extensions>
             <supportedCompressionMethods>
                 <CompressionMethod>NULL</CompressionMethod>
             </supportedCompressionMethods>
