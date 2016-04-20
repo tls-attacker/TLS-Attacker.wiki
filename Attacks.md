@@ -62,4 +62,19 @@ ALERT message:
 ```
 This however does not mean the library is vulnerable. 
 
+# Heartbleed
+The Heartbleed attack exploits a buffer overread in the Heartbeat message processing (see http://heartbleed.com/).
+
+You can check the attack with:
+```bash
+$ java -jar target/TLS-Attacker-1.0.jar heartbleed
+```
+
+If the server responds with a Heartbeat response, it is vulnerable.
+
+You can use the payload length parameter to force the server to send arbitrary number of message bytes:
+```bash
+$ java -jar target/TLS-Attacker-1.0.jar heartbleed -payload_length 10
+```
+
 **Please always check the code and debug messages before submitting bugs.**
