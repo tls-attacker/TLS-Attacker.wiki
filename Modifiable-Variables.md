@@ -78,9 +78,6 @@ You can use the same operations for BigInteger data types, for example:
 ```xml
     <bigIntegerAddModification>
         <summand>1</summand>
-        <bigIntegerAddModification>
-            <summand>1</summand>
-        </bigIntegerAddModification>
     </bigIntegerAddModification>
 ```
 
