@@ -14,7 +14,7 @@ In this example, we defined a new ModifiableInteger and set its value to 30. Nex
 You can use further modifications to an integer value, for example subtract, xor or shift, see the test:
 https://github.com/RUB-NDS/TLS-Attacker-Development/blob/master/ModifiableVariable/src/test/java/de/rub/nds/tlsattacker/modifiablevariable/integer/IntegerModificationTest.java
 
-## Modifiable variables in Java
+# Modifiable variables in Java
 If you use a modifiable variable in your Java code, use the modification factories, e.g.:
 ```java
 VariableModification<Integer> modifier = IntegerModificationFactory.explicitValue(7);
@@ -23,7 +23,7 @@ VariableModification<byte[]> modifier = ByteArrayModificationFactory.xor(modific
 VariableModification<byte[]> modifier = ByteArrayModificationFactory.insert(modification1, 0);
 ```
 
-## Modifiable variables in XML
+# Modifiable variables in XML
 Thanks to serialization, you can also use the same concept of modifiable variables directly from XML. This helps you to create modifications in TLS messages and records, e.g.:
 ```xml
       <Heartbeat>
@@ -38,7 +38,7 @@ Thanks to serialization, you can also use the same concept of modifiable variabl
 
 The following examples should give you a useful list of modifiable variables:
 
-### Integer
+## Integer
 - Explicit value:
 ```xml
     <integerExplicitValueModification>
@@ -81,7 +81,7 @@ You can use the same operations for BigInteger data types, for example:
     </bigIntegerAddModification>
 ```
 
-### Byte Arrays
+## Byte Arrays
 - Explicit value:
 ```xml
     <byteArrayExplicitValueModification>
