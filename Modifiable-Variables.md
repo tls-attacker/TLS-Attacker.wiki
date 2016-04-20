@@ -83,3 +83,43 @@ You can use the same operations for BigInteger data types, for example:
         </bigIntegerAddModification>
     </bigIntegerAddModification>
 ```
+
+### Byte Arrays
+- Explicit value:
+```xml
+    <byteArrayExplicitValueModification>
+        <explicitValue>
+            4F 3F 8C FC 17 8E 66 0A  53 DF 4D 4E E9 0B D0 B3 
+            02 79 74 1F 8B 8A F6 D0  1E AC 59 53 7B 87 DE 89 
+            C4 13 28 69 3C 18 F8 3A  C7 3E 30 44 C9 61 D4 
+        </explicitValue>
+    </byteArrayExplicitValueModification>
+```
+
+
+```xml
+- XOR:
+    <byteArrayXorModification>
+        <xor>11 22</xor>
+        <startPosition>1</startPosition>
+    </byteArrayXorModification>
+```
+Here, we XOR the original value with the xor value, starting with the startPosition:
+
+- Insert:
+```xml
+    <byteArrayInsertModification>
+        <bytesToInsert>
+            3D 9F 3B 77 65 03 F9 8A  93 6D 94 CD 7E 4A C5 1B 
+        </bytesToInsert>
+        <startPosition>0</startPosition>
+    </byteArrayInsertModification>
+```
+
+- Delete: 
+```xml
+    <byteArrayDeleteModification>
+        <count>2</count>
+        <startPosition>0</startPosition>
+    </byteArrayDeleteModification>
+```
