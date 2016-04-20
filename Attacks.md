@@ -14,19 +14,49 @@ In case the server responds with different error messages, it is most likely vul
 Further information can be found here: http://web-in-security.blogspot.de/2014/08/old-attacks-on-new-tls-implementations.html
 
 # Invalid Curve Attack
+If an implementation accepts elliptic curve points from an elliptic curve with a small order, it can be attacked with an invalid curve attack and the server private key can be extracted. 
 
+You can check your implementation with the following command:
 ```bash
-$ java -jar Attacks-1.0-SNAPSHOT-jar-with-dependencies.jar elliptic_test -named_curve SECP192R1 -public_point_base_x 0x9d42769dfdbe113a851bb6b01b1a515d893b5adbc1f61329 -public_point_base_y 0x74749ac0967a8ff4cc54d93187602dd67eb3d22970aca2ca -premaster_secret 0x9d42769dfdbe113a851bb6b01b1a515d893b5adbc1f61329 -cipher TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA
+$ java -jar target/TLS-Attacker-1.0.jar invalid_curve
+```
+TLS-Attacker attempts to send invalid points to the server and perform a valid handshake. If this is possible and the implementation accepts the invalid point, your implementation is vulnerable. Otherwise, your implementation is not vulnerable, and you should see:
+```bash
+13:50:12.434 [main] CONSOLE_OUTPUT de.rub.nds.tlsattacker.attacks.impl.InvalidCurveAttack - NOT vulnerable to the invalid curve attack.
 ```
 
+Further information about the attack can be found here: http://web-in-security.blogspot.de/2015/09/practical-invalid-curve-attacks.html
+
+
 # Padding Oracle Attack
+TLS standardized the MAC-then-Pad-then-Encrypt concept to secure symmetric CBC ciphertexts. It is of a huge importance to correctly check the CBC padding and always validate the MAC. Otherwise, the attacker could apply padding oracle attacks. See the original paper from Vaudenay (https://www.iacr.org/archive/eurocrypt2002/23320530/cbc02_e02d.pdf) or the Lucky13 paper for more details (http://www.isg.rhul.ac.uk/tls/Lucky13.html). 
+
+You can check whether your implementation is vulnerable to these attacks with:
 
 ```bash
 $ java -jar Attacks-1.0-SNAPSHOT-jar-with-dependencies.jar padding_oracle
 ```
 
-# Winshock
-
+You should see the following output:
 ```bash
-$ java -jar Attacks-1.0-SNAPSHOT-jar-with-dependencies.jar winshock -cipher TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA -keystore ../../resources/ec256.jks -password password -alias mykey -signature 0x820428032402403284024032 -signature_length 5000
+14:03:24.266 [main] CONSOLE_OUTPUT de.rub.nds.tlsattacker.attacks.impl.PaddingOracleAttack - localhost:4433, NOT vulnerable, one message found: [
+ALERT message:
+  Level: FATAL
+  Description: BAD_RECORD_MAC]
 ```
+
+Be aware that this test can easily produce false positives, because some implementations directly reject the message before decryption, as soon as they found there are not enough bytes to validate the MAC. This is e.g. the case of Botan.
+
+In the recent Botan version, you would see:
+```bash
+14:06:07.675 [main] CONSOLE_OUTPUT de.rub.nds.tlsattacker.attacks.impl.PaddingOracleAttack - localhost:4433, Vulnerable (?), more messages found, recheck in debug mode: [
+ALERT message:
+  Level: FATAL
+  Description: DECODE_ERROR, 
+ALERT message:
+  Level: FATAL
+  Description: BAD_RECORD_MAC]
+```
+This however does not mean the library is vulnerable. 
+
+Please always check the code and debug messages before submitting bugs.
