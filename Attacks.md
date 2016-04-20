@@ -1,12 +1,17 @@
-This module allows one to test for specific attacks against TLS implementations, or even to execute the whole attacks and extract confidential data.
+The Attacks module allows one to test for specific attacks against TLS implementations, or even to execute the whole attacks and extract confidential data.
 
-In the following, we will assume the commands are executed from the `Attacks/target` folder. The connection is per default established with `localhost:4433`, unless defined otherwise (using the `-connect` parameter).
+In the following, we will assume the commands are executed from the `Runnable` folder. The connection is per default established with `localhost:4433`, unless defined otherwise (using the `-connect` parameter).
 
 # Bleichenbacher Attack
+Bleichenbacher attack allows one to decrypt the premaster secret (and thus the TLS connection). It is applicable if the implementation responds with different error messages, depending on the decrypted PKCS#1 message.
 
+TLS-Attacker allows one to automatically send differently formatted PKCS#1 encrypted messages and observe the server behaviour:
 ```bash
-$ java -jar Attacks-1.0-SNAPSHOT-jar-with-dependencies.jar bleichenbacher_test 
+$ java -jar target/TLS-Attacker-1.0.jar bleichenbacher
 ```
+In case the server responds with different error messages, it is most likely vulnerable.
+
+Further information can be found here: http://web-in-security.blogspot.de/2014/08/old-attacks-on-new-tls-implementations.html
 
 # Invalid Curve Attack
 
