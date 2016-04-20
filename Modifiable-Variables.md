@@ -27,7 +27,7 @@ VariableModification<byte[]> modifier = ByteArrayModificationFactory.insert(modi
 Thanks to serialization, you can also use the same concept of modifiable variables directly from XML. This helps you to create modifications in TLS messages and records, e.g.:
 ```xml
       <Heartbeat>
-      <messageIssuer>CLIENT</messageIssuer>
+         <messageIssuer>CLIENT</messageIssuer>
          <payloadLength>
             <integerAddModification>
                <summand>2000</summand>
@@ -39,6 +39,47 @@ Thanks to serialization, you can also use the same concept of modifiable variabl
 The following examples should give you a useful list of modifiable variables:
 
 ### Integer
-- Subtract
+- Explicit value:
 ```xml
+    <integerExplicitValueModification>
+        <explicitValue>25872</explicitValue>
+    </integerExplicitValueModification>
+```
+
+- Subtract:
+```xml
+    <integerSubtractModification>
+        <subtrahend>30959</subtrahend>
+    </integerSubtractModification>
+```
+
+- Add:
+```xml
+    <integerAddModification>
+        <summand>960</summand>
+    </integerAddModification>
+```
+
+- Right shift:
+```xml
+    <integerShiftRightModification>
+        <shift>13</shift>
+    </integerShiftRightModification>
+```
+
+- XOR:
+```xml
+    <integerXorModification>
+        <xor>22061</xor>
+    </integerXorModification>
+```
+
+You can use the same operations for BigInteger data types, for example:
+```xml
+    <bigIntegerAddModification>
+        <summand>1</summand>
+        <bigIntegerAddModification>
+            <summand>1</summand>
+        </bigIntegerAddModification>
+    </bigIntegerAddModification>
 ```
