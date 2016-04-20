@@ -1,4 +1,4 @@
-# Simple TLS Client
+## Simple TLS Client
 If you want to connect to a server, you can use the TLS-Attacker client command:
 ```bash
 $ cd Runnable
@@ -15,7 +15,7 @@ This includes for example:
 - server_name: Servername used in the SNI TLS extension.
 - tls_timeout: This indicates the maximum number in milliseconds the client waits for the server TLS message response. The default value is 400, which is pretty high for localhost tests, but can be too low for network tests. Play with this value to speed up your tests and use e.g. 30 for OpenSSL running on localhost or 50 for JSSE on localhost.
 
-# Custom Protocol Flows
+## Custom Protocol Flows
 You can use TLS-Attacker to execute customized protocol flows. You can define them in an XML message and then execute (given the file is called config.xml):
 ```bash
 $ java -jar target/TLS-Attacker-1.0.jar client -workflow_input config.xml
@@ -123,7 +123,7 @@ $ java -jar target/TLS-Attacker-1.0.jar client -workflow_output /tmp/config.xml
 ```
 Such a TLS worklow output contains many additional data (e.g., original values for crypto parameters and secrets), but you can safely use this configuration file.
 
-# Custom Protocol Messages
+## Custom Protocol Messages
 The above given protocol modification just inserts a new ChangeCipherSpec message. It is however also possible to execute arbitrary modifications on message variables.
 
 Imagine that the previous command resulted in a TLS workflow including the following ClientKeyExchange message:
@@ -250,3 +250,5 @@ If you want to edit byte arrays, use for example the following modification:
 ```
 
 More examples on modifications can be found in: https://github.com/RUB-NDS/TLS-Attacker/wiki/Modifiable-Variables
+
+If you want to execute custom TLS workflows from Java, you can take a look at the implementation of some attacks here: https://github.com/RUB-NDS/TLS-Attacker/tree/master/Attacks/src/main/java/de/rub/nds/tlsattacker/attacks/impl
