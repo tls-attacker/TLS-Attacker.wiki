@@ -1,4 +1,4 @@
-# Connection with a Server
+# Simple TLS Client
 If you want to connect to a server, you can use the TLS-Attacker client command:
 ```bash
 $ cd Runnable
