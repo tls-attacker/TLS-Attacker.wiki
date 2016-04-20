@@ -12,6 +12,7 @@ This ensures that the server crashes once a boundary violation is detected. You 
     <serverCommand>../../../servers/openssl-1.1.0-pre1/apps/openssl </serverCommand>
     <serverPort>51000</serverPort>
     <workflowFolder>../resources/fuzzing/workflows</workflowFolder>
+    <outputFolder>/tmp/</outputFolder>
     <modifiedVariableTypes>TLS_CONSTANT,LENGTH,COUNT,PUBLIC_KEY,PADDING,SIGNATURE,PLAIN_PROTOCOL_MESSAGE</modifiedVariableTypes>
     <startupCommandsList>
         <startupCommands>
@@ -34,4 +35,11 @@ Then, you can start TLS-Attacker from the runnable folder and reference your con
 java -jar target/TLS-Attacker-1.0.jar -loglevel ERROR multi_fuzzer -startup_commd_file ../resources/fuzzing/config-multifuzzer-openssl
 ```
 
-TLS-Attacker then starts the TLS servers and then proceeds in two stages. In the first stage, it executes cryptographic attacks. In the second stage, it attempts to fuzz the server with randomized variable modifications. 
+TLS-Attacker then starts the TLS servers and then proceeds in two stages. In the first stage, it attempts to execute cryptographic attacks. In the second stage, it attempts to fuzz the server with randomized variable modifications and randomized protocol flows. 
+
+You can see the output of the fuzzing in the folder defined by `outputFolder`. This folder contains invalid TLS flows accepted by the server, or TLS flows causing boundary violations. If you want to re-run a specific TLS flow, you can simply the given workflow file, e.g.:
+```bash
+$ java -jar target/TLS-Attacker-1.0.jar client -workflow_input /tmp/terminated408204.xml
+```
+
+Note that the fuzzing implementation is still rather experimental...
