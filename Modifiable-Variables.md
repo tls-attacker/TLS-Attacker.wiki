@@ -96,9 +96,8 @@ You can use the same operations for BigInteger data types, for example:
     </byteArrayExplicitValueModification>
 ```
 
-
-```xml
 - XOR:
+```xml
     <byteArrayXorModification>
         <xor>11 22</xor>
         <startPosition>1</startPosition>
