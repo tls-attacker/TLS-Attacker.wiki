@@ -126,3 +126,9 @@ If you want to duplicate a specific insert specific message, for example insert 
 </workflowTrace>
 ```
 When running the client with this configuration, you can see it issues two ChangeCipherSpec messages and sends it to the server.
+
+To have a good template for TLS protocol flows, you can execute the TLS client and output the TLS protocol flow into a file:
+```bash
+$ java -jar target/TLS-Attacker-1.0.jar client -workflow_output /tmp/config.xml
+```
+Such a TLS worklow output contains many additional data (e.g., original values for crypto parameters and secrets), but you can safely use this configuration file.
