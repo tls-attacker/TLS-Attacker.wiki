@@ -1,4 +1,4 @@
-TLS-Attacker provides you currently with basic fuzzing capabilities. The best way to use TLS fuzzing is to compile the analyzed code with address sanitizer, for example OpenSSL as follows:
+TLS-Attacker provides currently basic fuzzing capabilities. The best way to use TLS fuzzing is to compile the analyzed code with address sanitizer, for example, OpenSSL as follows:
 
 ```bash
 cd openssl
