@@ -109,9 +109,8 @@ TLS-Attacker then executes 2000 measurements with the tested server and writes t
 ```bash
 java -jar ReportingTool.jar --inputFile=/tmp/lucky13.txt-0-255 --name=lucky13-0-255 --lowerBound=0.3 --upperBound=0.5
 ```
-A figure from a timing report analysing Botan 1.11.33 clearly shows the differences in processing times:
-![Botan-Lucky13](https://github.com/RUB-NDS/TLS-Attacker-Development/blob/master/resources/figures/18-scatterplot-30-50.png)
-![Scatter plot showing timing differences in processing different CBC ciphertexts (in nanoseconds)](https://github.com/RUB-NDS/TLS-Attacker-Development/blob/release-1.2/resources/figures/18-scatterplot-30-50.png)
+A figure from a timing report analysing Botan 1.11.33 clearly shows the differences in processing times (in nanoseconds):
+![Scatter plot showing timing differences arising when procesing different CBC ciphertexts (in nanoseconds)](https://github.com/RUB-NDS/TLS-Attacker/resources/figures/18-scatterplot-30-50.png)
 
 
 **Please always check the code and debug messages before submitting bugs.**
