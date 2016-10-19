@@ -1,7 +1,11 @@
-TLS-Attacker contains a test framework for creating simple test cases with valid and invalid TLS workflows, in order to validate correct server behaviour. A sample testsuite can be found in the resources folder. You can start it with:
+TLS-Attacker contains a test framework for creating simple test cases with valid and invalid TLS workflows, in order to validate correct server behaviour. 
+
+For fuzzing execution you need to download sources and compile TLS-Attacker since you have to rely on some resource files (which are not included in the release version). See [[Compilation|Compilation]] for more details.
+
+A sample test suite can be found in the resources folder. You can start it with:
 ```bash
 $ cd Runnable
-$ java -jar target/TLS-Attacker-1.2.jar testsuite_server -folder ../resources/testsuite -connect localhost:4433
+$ java -jar Runnable/target/TLS-Attacker-1.2.jar testsuite_server -folder resources/testsuite -connect localhost:4433
 ```
 
 Currently, two sample test suites are included.
