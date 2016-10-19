@@ -8,11 +8,7 @@ make -j10
 
 This ensures that the server crashes once a boundary violation is detected. 
 
-For fuzzing execution you need to download sources and compile TLS-Attacker since you have to rely on some resource files (which are not included in the release version):
-```bash
-$ cd TLS-Attacker
-$ ./mvnw clean package
-```
+For fuzzing execution you need to download sources and compile TLS-Attacker since you have to rely on some resource files (which are not included in the release version). See [Compilation|Compilation] for more details.
 
 You can then define the properties of the server you are fuzzing. This is done in an XML file:
 ```xml
@@ -25,12 +21,12 @@ You can then define the properties of the server you are fuzzing. This is done i
     <startupCommandsList>
         <startupCommands>
             <fuzzerCommand>simple_fuzzer -connect localhost:$PORT</fuzzerCommand>
-            <serverCommandParameters>s_server -quiet -accept $PORT -key resources/rsa1024key.pem -cert ../resources/rsa1024cert.pem </serverCommandParameters>
+            <serverCommandParameters>s_server -quiet -accept $PORT -key resources/rsa1024key.pem -cert resources/rsa1024cert.pem </serverCommandParameters>
             <shortName>openssl-rsa</shortName>
         </startupCommands>
         <startupCommands>
             <fuzzerCommand>simple_fuzzer -connect localhost:$PORT </fuzzerCommand>
-            <serverCommandParameters>s_server -quiet -accept $PORT -key resources/ec256key.pem -cert ../resources/ec256cert.pem </serverCommandParameters>
+            <serverCommandParameters>s_server -quiet -accept $PORT -key resources/ec256key.pem -cert resources/ec256cert.pem </serverCommandParameters>
             <shortName>openssl-ecdhe-ecdsa</shortName>
         </startupCommands>
     </startupCommandsList>
