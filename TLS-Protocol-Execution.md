@@ -264,3 +264,11 @@ If you want to edit byte arrays, use for example the following modification:
 More examples on modifications can be found in: [[Modifiable-Variables|Modifiable-Variables]]
 
 If you want to execute custom TLS workflows from Java, you can take a look at the implementation of some attacks here: https://github.com/RUB-NDS/TLS-Attacker/tree/master/Attacks/src/main/java/de/rub/nds/tlsattacker/attacks/impl
+
+## TLS Server
+You can also use a server from TLS-Attacker:
+```bash
+$ cd Runnable/target
+$ java -jar TLS-Attacker-1.2.jar server -port 4444 -keystore ../../resources/rsa1024.jks -password password -alias alias
+```
+Currently, only one TLS handshake will be produced, afterwards you need to restart the server again.
