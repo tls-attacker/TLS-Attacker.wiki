@@ -14,6 +14,19 @@ This includes for example:
 - server_name: Servername used in the SNI TLS extension.
 - tls_timeout: This indicates the maximum number in milliseconds the client waits for the server TLS message response. The default value is 400, which is pretty high for localhost tests, but can be too low for network tests. Play with this value to speed up your tests and use e.g. 30 for OpenSSL running on localhost or 50 for JSSE on localhost.
 
+## TLS Client Authentication
+Client-based authentication is also supported, just use it as follows. First, start the OpenSSL s_server:
+```bash
+$ cd resources
+$ openssl s_server -key rsa1024key.pem -cert rsa1024cert.pem -verify ec256cert.pem
+```
+
+Then start the client with:
+```bash
+$ cd Runnable/target
+$ java -jar TLS-Attacker-1.2.jar client -connect localhost:4433 -cipher TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA -keystore ../../resources/ec256.jks -password password -alias alias -client_authentication
+```
+
 ## Custom Protocol Flows
 You can use TLS-Attacker to execute customized protocol flows. You can define them in an XML message and then execute (given the file is called config.xml):
 ```bash
