@@ -6,7 +6,7 @@ cd openssl
 make -j10
 ```
 
-This ensures that the server crashes once a boundary violation is detected. See [[Server Compilation|Server Compilation]]
+This ensures that the server crashes once a boundary violation is detected. See [[TLS Server Compilation|TLS Server Compilation]]
 
 For fuzzing execution you need to download sources and compile TLS-Attacker since you have to rely on some resource files (which are not included in the release version). See [[TLS-Attacker Compilation|TLS-Attacker Compilation]] for more details.
 
