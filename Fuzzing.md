@@ -6,9 +6,9 @@ cd openssl
 make -j10
 ```
 
-This ensures that the server crashes once a boundary violation is detected. 
+This ensures that the server crashes once a boundary violation is detected. See [[Server Compilation|Server Compilation]]
 
-For fuzzing execution you need to download sources and compile TLS-Attacker since you have to rely on some resource files (which are not included in the release version). See [[Compilation|Compilation]] for more details.
+For fuzzing execution you need to download sources and compile TLS-Attacker since you have to rely on some resource files (which are not included in the release version). See [[TLS-Attacker Compilation|TLS-Attacker Compilation]] for more details.
 
 You can then define the properties of the server you are fuzzing. This is done in an XML file:
 ```xml
@@ -34,9 +34,10 @@ You can then define the properties of the server you are fuzzing. This is done i
 ```
 If you use this file as an input, TLS-Attacker starts two OpenSSL instances with the given parameters. In this case, one server is configured with RSA and the second with ECDSA.
 
-Then, you can start TLS-Attacker from the runnable folder and reference your config file.
+Set the appropriate reference to your OpenSSL folder, and store the file in `config-multifuzzer-openssl`. Then, you can start TLS-Attacker with a reference to your config file as follows:
 ```bash
-java -jar Runnable/target/TLS-Attacker-1.2.jar -loglevel ERROR multi_fuzzer -startup_commd_file config-multifuzzer-openssl
+$ cd TLS-Attacker
+$ java -jar Runnable/target/TLS-Attacker-1.2.jar -loglevel ERROR multi_fuzzer -startup_command_file config-multifuzzer-openssl
 ```
 
 TLS-Attacker then starts the TLS servers and then proceeds in two stages. In the first stage, it attempts to execute cryptographic attacks. In the second stage, it attempts to fuzz the server with randomized variable modifications and randomized protocol flows. 
