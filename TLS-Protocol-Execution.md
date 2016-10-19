@@ -1,13 +1,12 @@
 ## Simple TLS Client
 If you want to connect to a server, you can use the TLS-Attacker client command:
 ```bash
-$ cd Runnable
-$ java -jar target/TLS-Attacker-1.0.jar client -connect localhost:4433 -cipher TLS_RSA_WITH_AES_128_CBC_SHA
+$ java -jar TLS-Attacker-1.2.jar client -connect localhost:4433 -cipher TLS_RSA_WITH_AES_128_CBC_SHA
 ```
 
 The client allows you to define various parameters, which are documented in:
 ```bash
-$ java -jar target/TLS-Attacker-1.0.jar client -help
+$ java -jar TLS-Attacker-1.2.jar client -help
 ```
 This includes for example:
 - max_fragment_length: Maximum fragment length definition for the max fragment length TLS extension (possible byte values 1,2,3, or 4)
@@ -18,7 +17,7 @@ This includes for example:
 ## Custom Protocol Flows
 You can use TLS-Attacker to execute customized protocol flows. You can define them in an XML message and then execute (given the file is called config.xml):
 ```bash
-$ java -jar target/TLS-Attacker-1.0.jar client -workflow_input config.xml
+$ java -jar TLS-Attacker-1.2.jar client -workflow_input config.xml
 ```
 
 A simple ECDHE RSA protocol flow definition would look like this:
@@ -119,7 +118,7 @@ When running the client with this configuration, you can see it issues two Chang
 
 To have a good template for TLS protocol flows, you can execute the TLS client and output the TLS protocol flow into a file:
 ```bash
-$ java -jar target/TLS-Attacker-1.0.jar client -workflow_output /tmp/config.xml
+$ java -jar TLS-Attacker-1.2.jar client -workflow_output /tmp/config.xml
 ```
 Such a TLS worklow output contains many additional data (e.g., original values for crypto parameters and secrets), but you can safely use this configuration file.
 
@@ -249,6 +248,6 @@ If you want to edit byte arrays, use for example the following modification:
 </premasterSecret>
 ```
 
-More examples on modifications can be found in: https://github.com/RUB-NDS/TLS-Attacker/wiki/Modifiable-Variables
+More examples on modifications can be found in: [[Modifiable-Variables|Modifiable-Variables]]
 
 If you want to execute custom TLS workflows from Java, you can take a look at the implementation of some attacks here: https://github.com/RUB-NDS/TLS-Attacker/tree/master/Attacks/src/main/java/de/rub/nds/tlsattacker/attacks/impl
