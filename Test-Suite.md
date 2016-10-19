@@ -4,7 +4,7 @@ For fuzzing execution you need to download sources and compile TLS-Attacker sinc
 
 A sample test suite can be found in the resources folder. You can start it with:
 ```bash
-$ cd Runnable
+$ cd TLS-Attacker
 $ java -jar Runnable/target/TLS-Attacker-1.2.jar testsuite_server -folder resources/testsuite -connect localhost:4433
 ```
 
