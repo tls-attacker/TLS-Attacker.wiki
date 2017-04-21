@@ -1,18 +1,13 @@
 The Attacks module allows one to test specific attacks against TLS implementations, or even to execute the whole attacks and extract confidential data.
 
-In the following we will assume the connection is per default established with `localhost:4433`.
-
 # Bleichenbacher Attack
 Bleichenbacher attack allows one to decrypt the premaster secret (and thus the TLS connection secrets). It is applicable to implementations responding with different error messages, depending on the decrypted PKCS#1 message validity.
 
 TLS-Attacker allows one to automatically send differently formatted PKCS#1 encrypted messages and observe the server behaviour:
 ```bash
-$ java -jar TLS-Attacker-1.2.jar bleichenbacher
+$ java -jar TLS-Attacker.jar bleichenbacher -connect [host]:[port]
 ```
-In case the server responds with different error messages, it is most likely vulnerable. Otherwise, you would see:
-```bash
-14:09:43.098 [main] CONSOLE_OUTPUT de.rub.nds.tlsattacker.attacks.impl.BleichenbacherAttack - localhost:4433, NOT vulnerable, one message found: [ALERT (FATAL, BAD_RECORD_MAC) ]
-```
+In case the server responds with different error messages, it is most likely vulnerable.
 
 Further information can be found here: http://web-in-security.blogspot.de/2014/08/old-attacks-on-new-tls-implementations.html
 
@@ -21,22 +16,22 @@ The Heartbleed attack exploits a buffer overread in the Heartbeat message proces
 
 You can check the attack with:
 ```bash
-$ java -jar TLS-Attacker-1.2.jar heartbleed
+$ java -jar Attacks.jar heartbleed -connect [host]:[port]
 ```
 
 If the server responds with a Heartbeat response, it is vulnerable.
 
 You can use the payload length parameter to force the server to send arbitrary number of message bytes:
 ```bash
-$ java -jar TLS-Attacker-1.2.jar heartbleed -payload_length 10
+$ java -jar Attacks.jar heartbleed -connect [host]:[port] -payload_length 20
 ```
-
+//TODO
 # Invalid Curve Attack
 If an implementation accepts elliptic curve points from an elliptic curve with a small order, it can be attacked with an invalid curve attack and the server private key can be extracted. 
 
 You can check your implementation with the following command:
 ```bash
-$ java -jar TLS-Attacker-1.2.jar invalid_curve
+$ java -jar Attacks.jar invalid_curve
 ```
 TLS-Attacker attempts to send invalid points to the server and perform a valid handshake. If this is possible and the implementation accepts the invalid point, your implementation is vulnerable. Otherwise, the implementation rejects the incoming point and it is not vulnerable. You should see:
 ```bash
@@ -52,7 +47,7 @@ TLS standardized the MAC-then-Pad-then-Encrypt concept to secure symmetric CBC c
 You can check whether your implementation is vulnerable to this attack with:
 
 ```bash
-$ java -jar TLS-Attacker-1.2.jar padding_oracle
+$ java -jar Attacks.jar padding_oracle
 ```
 
 You should see the following output:
@@ -84,7 +79,7 @@ Java is not the perfect language for executing timing measurements...but it is s
 
 You can use TLS-Attacker to test whether your implementation is vulnerable to this attack:
 ```bash
-$ java -jar TLS-Attacker-1.2.jar -loglevel ERROR lucky13
+$ java -jar Attacks.jar -loglevel ERROR lucky13
 ```
 TLS-Attacker per default sends 2 different Application messages and measure server response times. Both messages have the same length: 18 blocks. The first message contains one 0x00 padding byte. The second message contains 256 0xFF padding bytes (this scenario corresponds to the Distinguishing Attack from Section 3 in the Lucky 13 paper). The measurement is executed 100 times and at the end, you can see the median values (provided in nanoseconds):
 ```bash
@@ -103,11 +98,11 @@ More comprehensive tests can be executed with statistic tools and a few TLS-Atta
 
 For example, you can use the following command:
 ```bash
-java -jar TLS-Attacker-1.2.jar -loglevel ERROR lucky13 -mona_file /tmp/lucky13.txt -measurements 2000
+java -jar Attacks.jar -loglevel ERROR lucky13 -mona_file /tmp/lucky13.txt -measurements 2000
 ```
 TLS-Attacker then executes 2000 measurements with the tested server and writes the output to /tmp/lucky13.txt-0-255. You can then start Mona timing reporting library with the following command to generate a report:
 ```bash
-java -jar ReportingTool.jar --inputFile=/tmp/lucky13.txt-0-255 --name=lucky13-0-255 --lowerBound=0.3 --upperBound=0.5
+java -jar Attacks.jar lucky13 --inputFile=/tmp/lucky13.txt-0-255 --name=lucky13-0-255 --lowerBound=0.3 --upperBound=0.5
 ```
 A figure from a timing report analyzing Botan 1.11.33 clearly shows the differences in processing times (in nanoseconds):
 ![Scatter plot showing timing differences arising when procesing different CBC ciphertexts (in nanoseconds)](https://github.com/RUB-NDS/TLS-Attacker/blob/master/resources/figures/18-scatterplot-30-50.png)
