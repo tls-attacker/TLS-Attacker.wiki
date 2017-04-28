@@ -19,4 +19,4 @@ TLS-Attacker also provides the ability to log all executed Workflows in a folder
 ```bash
 -workflow_output [folder]
 ```
-or for all other applications by changing the workflowOutput value in the tlsConfig. For further references see //TODO
+or for all other applications by changing the workflowOutput value in the config file. For further references see //TODO
