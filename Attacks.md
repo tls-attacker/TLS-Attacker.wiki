@@ -5,7 +5,7 @@ Bleichenbacher attack allows one to decrypt the premaster secret (and thus the T
 
 TLS-Attacker allows one to automatically send differently formatted PKCS#1 encrypted messages and observe the server behaviour:
 ```bash
-$ java -jar TLS-Attacker.jar bleichenbacher -connect [host]:[port]
+$ java -jar Attacks.jar bleichenbacher -connect [host]:[port]
 ```
 In case the server responds with different error messages, it is most likely vulnerable.
 
@@ -25,21 +25,17 @@ You can use the payload length parameter to force the server to send arbitrary n
 ```bash
 $ java -jar Attacks.jar heartbleed -connect [host]:[port] -payload_length 20
 ```
-//TODO
+
 # Invalid Curve Attack
 If an implementation accepts elliptic curve points from an elliptic curve with a small order, it can be attacked with an invalid curve attack and the server private key can be extracted. 
 
 You can check your implementation with the following command:
 ```bash
-$ java -jar Attacks.jar invalid_curve
+$ java -jar Attacks.jar invalid_curve -connect [host]:[port]
 ```
-TLS-Attacker attempts to send invalid points to the server and perform a valid handshake. If this is possible and the implementation accepts the invalid point, your implementation is vulnerable. Otherwise, the implementation rejects the incoming point and it is not vulnerable. You should see:
-```bash
-13:50:12.434 [main] CONSOLE_OUTPUT de.rub.nds.tlsattacker.attacks.impl.InvalidCurveAttack - NOT vulnerable to the invalid curve attack.
-```
+TLS-Attacker attempts to send invalid points to the server and perform a valid handshake. If this is possible and the implementation accepts the invalid point, your implementation is vulnerable. Otherwise, the implementation rejects the incoming point and it is not vulnerable.
 
 Further information about the attack can be found here: http://web-in-security.blogspot.de/2015/09/practical-invalid-curve-attacks.html
-
 
 # Padding Oracle Attack
 TLS standardized the MAC-then-Pad-then-Encrypt concept to secure symmetric CBC ciphertexts. It is of a huge importance to correctly check the CBC padding and always validate the MAC. Otherwise, the attacker could apply padding oracle attacks. See the original paper from Vaudenay (https://www.iacr.org/archive/eurocrypt2002/23320530/cbc02_e02d.pdf) or the Lucky13 paper for more details (http://www.isg.rhul.ac.uk/tls/Lucky13.html). If your implementation responds with different error messages depending on the padding validity, it can be vulnerable to the attack.
@@ -47,17 +43,8 @@ TLS standardized the MAC-then-Pad-then-Encrypt concept to secure symmetric CBC c
 You can check whether your implementation is vulnerable to this attack with:
 
 ```bash
-$ java -jar Attacks.jar padding_oracle
+$ java -jar Attacks.jar padding_oracle -connect [host]:[port]
 ```
-
-You should see the following output:
-```bash
-14:03:24.266 [main] CONSOLE_OUTPUT de.rub.nds.tlsattacker.attacks.impl.PaddingOracleAttack - localhost:4433, NOT vulnerable, one message found: [
-ALERT message:
-  Level: FATAL
-  Description: BAD_RECORD_MAC]
-```
-
 Be aware that this test can easily produce false positives, because some implementations directly reject the message before decryption, as soon as they found there are not enough bytes to validate the MAC. This is, for example, the case of Botan 1.11.30.
 
 In Botan 1.11.30 version you would see:
@@ -98,11 +85,11 @@ More comprehensive tests can be executed with statistic tools and a few TLS-Atta
 
 For example, you can use the following command:
 ```bash
-java -jar Attacks.jar -loglevel ERROR lucky13 -mona_file /tmp/lucky13.txt -measurements 2000
+java -jar Attacks.jar lucky13 -connect [host]:[port] -mona_file /tmp/lucky13.txt -measurements 2000
 ```
 TLS-Attacker then executes 2000 measurements with the tested server and writes the output to /tmp/lucky13.txt-0-255. You can then start Mona timing reporting library with the following command to generate a report:
 ```bash
-java -jar Attacks.jar lucky13 --inputFile=/tmp/lucky13.txt-0-255 --name=lucky13-0-255 --lowerBound=0.3 --upperBound=0.5
+java -jar Attacks.jar lucky13 -connect [host]:[port] --inputFile=/tmp/lucky13.txt-0-255 --name=lucky13-0-255 --lowerBound=0.3 --upperBound=0.5
 ```
 A figure from a timing report analyzing Botan 1.11.33 clearly shows the differences in processing times (in nanoseconds):
 ![Scatter plot showing timing differences arising when procesing different CBC ciphertexts (in nanoseconds)](https://github.com/RUB-NDS/TLS-Attacker/blob/master/resources/figures/18-scatterplot-30-50.png)
