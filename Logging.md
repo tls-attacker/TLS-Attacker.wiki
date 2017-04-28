@@ -1,18 +1,22 @@
-Per default, debug logging is enabled in all the attacks and TLS client. You can turn off logging by starting the TLS-Attacker client with the following parameter:
+Per default, info logging is enabled in TLS-Attacker. You can turn off logging by starting the TLS-Attacker client with the following parameter:
 
 ```bash
-java -jar TLS-Attacker-1.2.jar -quiet client ...
+-quiet
 ```
 
 Or you can use specific log4j logging level by:
 
 ```bash
-java -jar TLS-Attacker-1.2.jar -loglevel INFO client ...
+-loglevel debug
 ```
 or 
 
 ```bash
-java -jar TLS-Attacker-1.2.jar -loglevel ERROR client
+-loglevel ERROR
 ```
 
-This also applies to starting the implemented TLS attacks.
+TLS-Attacker also provides the ability to log all executed Workflows in a folder. You can access this feature with the client and server example application from commandline:
+```bash
+-workflow_output [folder]
+```
+or for all other applications by changing the workflowOutput value in the tlsConfig. For further references see //TODO
