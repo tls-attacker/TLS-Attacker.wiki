@@ -11,8 +11,7 @@ System.out.println(i.getValue());  // 50
 
 In this example, we defined a new ModifiableInteger and set its value to 30. Next, we defined a new modification AddModification which simply returns a sum of two integers. We set its value to 20. If we execute the above program, the result 50 is printed. 
 
-You can use further modifications to an integer value, for example subtract, xor or shift, see the test:
-https://github.com/RUB-NDS/TLS-Attacker/blob/master/ModifiableVariable/src/test/java/de/rub/nds/tlsattacker/modifiablevariable/integer/IntegerModificationTest.java
+You can see further details to the ModifiableVariables concept at //TODO REF
 
 # Modifiable variables in Java
 If you use a modifiable variable in your Java code, use the modification factories, e.g.:
