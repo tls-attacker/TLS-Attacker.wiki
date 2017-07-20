@@ -14,6 +14,7 @@ or
 ```bash
 -loglevel ERROR
 ```
+The following log levels are available: ALL, DEBUG, ERROR, FATAL, INFO, OFF, TRACE, WARN
 
 TLS-Attacker also provides the ability to log all executed Workflows in a folder. You can access this feature with the client and server example application from commandline:
 ```bash
