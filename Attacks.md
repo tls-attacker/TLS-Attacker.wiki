@@ -1,15 +1,28 @@
-The Attacks module allows one to test specific attacks against TLS implementations, or even to execute the whole attacks and extract confidential data.
+TLS-Attacker ships with an Attack module, which allows one to test for specific attacks against TLS implementations, or even to execute the whole attacks and extract confidential data.
 
 # Bleichenbacher Attack
 Bleichenbacher attack allows one to decrypt the premaster secret (and thus the TLS connection secrets). It is applicable to implementations responding with different error messages, depending on the decrypted PKCS#1 message validity.
 
-TLS-Attacker allows one to automatically send differently formatted PKCS#1 encrypted messages and observe the server behaviour:
+TLS-Attacker allows one to automatically send differently formatted PKCS#1 encrypted messages and observe the server behavior:
 ```bash
 $ java -jar Attacks.jar bleichenbacher -connect [host]:[port]
 ```
 In case the server responds with different error messages, it is most likely vulnerable.
 
-Further information can be found here: http://web-in-security.blogspot.de/2014/08/old-attacks-on-new-tls-implementations.html
+With the `-type FULL` parameter you can specify a higher number of test queries.
+
+The `bleichenbacher` command supports the following parameters:
+-config
+-cipher
+-connect
+-executeAttack
+-server_name
+-signature
+-signature_length
+-version
+
+Further information on the Attack can be found here: http://web-in-security.blogspot.de/2014/08/old-attacks-on-new-tls-implementations.html
+
 
 # Heartbleed
 The Heartbleed attack exploits a buffer overread in the Heartbeat message processing (see http://heartbleed.com/).
@@ -26,8 +39,15 @@ You can use the payload length parameter to force the server to send arbitrary n
 $ java -jar Attacks.jar heartbleed -connect [host]:[port] -payload_length 20
 ```
 
+Addtionally, the following parameters are supported:
+-cipher
+-config
+-executeAttack
+-server_name
+-version
+
 # Invalid Curve Attack
-If an implementation accepts elliptic curve points from an elliptic curve with a small order, it can be attacked with an invalid curve attack and the server private key can be extracted. 
+If an implementation accepts elliptic curve points from an elliptic curve with a small order, it can be attacked with an invalid curve attack and the servers private key can be extracted. 
 
 You can check your implementation with the following command:
 ```bash
@@ -36,6 +56,18 @@ $ java -jar Attacks.jar invalid_curve -connect [host]:[port]
 TLS-Attacker attempts to send invalid points to the server and perform a valid handshake. If this is possible and the implementation accepts the invalid point, your implementation is vulnerable. Otherwise, the implementation rejects the incoming point and it is not vulnerable.
 
 Further information about the attack can be found here: http://web-in-security.blogspot.de/2015/09/practical-invalid-curve-attacks.html
+
+Additionally the `invalid_curve` command support the following parameters:
+-additional_equations
+-cipher
+-config
+-curve_field_size
+-executeAttack
+-namedCurve
+-protocol_flows
+-server_name
+-server_type
+-version
 
 # Padding Oracle Attack
 TLS standardized the MAC-then-Pad-then-Encrypt concept to secure symmetric CBC ciphertexts. It is of a huge importance to correctly check the CBC padding and always validate the MAC. Otherwise, the attacker could apply padding oracle attacks. See the original paper from Vaudenay (https://www.iacr.org/archive/eurocrypt2002/23320530/cbc02_e02d.pdf) or the Lucky13 paper for more details (http://www.isg.rhul.ac.uk/tls/Lucky13.html). If your implementation responds with different error messages depending on the padding validity, it can be vulnerable to the attack.
@@ -60,6 +92,14 @@ ALERT message:
 ```
 However, this does not mean the library is vulnerable. The library responds with DECODE_ERROR if there are not enough bytes to decrypt and process.
 
+The `bleichenbacher` Attack offers the following parameters:
+-cipher
+-config
+-executeAttack
+-server_name
+-type
+-version
+
 # Lucky 13
 The Lucky 13 attack exploits timing differences arising from processing TLS records encrypted with AES-CBC (http://www.isg.rhul.ac.uk/tls/Lucky13.html). 
 
@@ -69,7 +109,7 @@ You can use TLS-Attacker to test whether your implementation is vulnerable to th
 ```bash
 $ java -jar Attacks.jar -loglevel ERROR lucky13
 ```
-TLS-Attacker per default sends 2 different Application messages and measure server response times. Both messages have the same length: 18 blocks. The first message contains one 0x00 padding byte. The second message contains 256 0xFF padding bytes (this scenario corresponds to the Distinguishing Attack from Section 3 in the Lucky 13 paper). The measurement is executed 100 times and at the end, you can see the median values (provided in nanoseconds):
+TLS-Attacker per default sends 2 different Application messages and measures the servers response times. Both messages have the same length: 18 blocks. The first message contains one 0x00 padding byte. The second message contains 256 0xFF padding bytes (this scenario corresponds to the Distinguishing Attack from Section 3 in the Lucky 13 paper). The measurement is executed 100 times and at the end, you can see the median values (provided in nanoseconds):
 ```bash
 Lucky13Attack - Padding: 0
 Lucky13Attack - Median: 416520
@@ -95,5 +135,31 @@ java -jar Attacks.jar lucky13 -connect [host]:[port] --inputFile=/tmp/lucky13.tx
 A figure from a timing report analyzing Botan 1.11.33 clearly shows the differences in processing times (in nanoseconds):
 ![Scatter plot showing timing differences arising when procesing different CBC ciphertexts (in nanoseconds)](https://github.com/RUB-NDS/TLS-Attacker/blob/master/resources/figures/18-scatterplot-30-50.png)
 
+Additionally the `lucky13` command supports the following commands:
+-block_size
+-block
+-cipher
+-config
+-connect
+-executeAttack
+-measurements
+-mona_file
+-paddings
+-server_name
+-version
+
+# Poodle
+TLS-Attacker is able to test a Server for the Poodle Vulnerability as well as the TLS variant of Poodle. 
+(https://censys.io/blog/poodle) (https://www.imperialviolet.org/2014/12/08/poodleagain.html)
+In order to test a server for poodle one has to execute the `poodle` command.
+
+For example, you can use the following command:
+```bash
+java -jar Attacks.jar poodle -connect [host]:[port]
+```
+If you want to test for the TLS variant of Poodle use:
+```bash
+java -jar Attacks.jar tls_poodle -connect [host]:[port]
+```
 
 **Please always check the code and debug messages before submitting bugs.**
