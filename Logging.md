@@ -25,7 +25,7 @@ or for all other applications by changing the workflowOutput value in the config
 ```
 ```xml
 <Config>
-    <workflowOutput>test/</workflowOutput>
+    <workflowOutput>someFolder/</workflowOutput>
 </Config>
 
 ```
