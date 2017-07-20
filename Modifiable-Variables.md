@@ -118,3 +118,16 @@ Here, we XOR the original value with the xor value, starting with the startPosit
         <startPosition>0</startPosition>
     </byteArrayDeleteModification>
 ```
+
+- Shuffle: 
+```xml
+    <byteArrayShuffleModification>
+        <shuffle>
+            05 01 02 03 
+        </shuffle>
+    </byteArrayDeleteModification>
+```
+- Duplicate: 
+```xml
+    <byteArrayDuplicateModification/>
+```
