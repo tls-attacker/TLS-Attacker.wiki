@@ -15,7 +15,6 @@ The `bleichenbacher` command supports the following parameters:
 -config
 -cipher
 -connect
--executeAttack
 -server_name
 -signature
 -signature_length
@@ -42,7 +41,6 @@ $ java -jar Attacks.jar heartbleed -connect [host]:[port] -payload_length 20
 Addtionally, the following parameters are supported:
 -cipher
 -config
--executeAttack
 -server_name
 -version
 
@@ -95,7 +93,6 @@ However, this does not mean the library is vulnerable. The library responds with
 The `bleichenbacher` Attack offers the following parameters:
 -cipher
 -config
--executeAttack
 -server_name
 -type
 -version
@@ -141,7 +138,6 @@ Additionally the `lucky13` command supports the following commands:
 -cipher
 -config
 -connect
--executeAttack
 -measurements
 -mona_file
 -paddings
@@ -161,5 +157,34 @@ If you want to test for the TLS variant of Poodle use:
 ```bash
 java -jar Attacks.jar tls_poodle -connect [host]:[port]
 ```
+
+# CVE-20162107
+This CVE describes a Padding Oracle vulnerability that was discovered using TLS-Attacker (http://web-in-security.blogspot.de/2016/05/curious-padding-oracle-in-openssl-cve.html). A Server can be checked with the following command:
+```bash
+java -jar Attacks.jar cve20162107 -connect [host]:[port]
+```
+Additionally the `cve20162107` command supports the following commands:
+-cipher
+-config
+-connect
+-server_name
+-versions
+
+# Early CCS
+With TLS-Attacker it is easy to check if a Server is vulnerable to the Early CCS vulernability(https://www.imperialviolet.org/2014/06/05/earlyccs.html).
+An example test for the vulnerability can be executed with:
+```bash
+java -jar Attacks.jar early_ccs -connect [host]:[port]
+```
+
+
+# Winshock
+TLS-Attacker is able to execute the Winshock Exploit if you provide it with a defined Signature.
+Example:
+
+```bash
+java -jar Attacks.jar winshock -connect [host]:[port] -signature 0x1234
+```
+
 
 **Please always check the code and debug messages before submitting bugs.**
