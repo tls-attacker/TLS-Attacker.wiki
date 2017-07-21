@@ -131,3 +131,33 @@ Here, we XOR the original value with the xor value, starting with the startPosit
 ```xml
     <byteArrayDuplicateModification/>
 ```
+## Byte
+- Explicit value:
+```xml
+    <byteExplicitValueModification>
+        <explicitValue>
+            4F
+        </explicitValue>
+    </byteExplicitValueModification>
+```
+
+- XOR:
+```xml
+    <byteXorModification>
+        <xor>01</xor>
+    </byteXorModification>
+```
+
+- Add:
+```xml
+    <byteAddModification>
+        <summand>01</summand>
+    </byteAddModification>
+```
+
+- Subtract:
+```xml
+    <byteSubtractModification>
+        <subtrahend>01</subtrahend>
+    </byteSubtractModification>
+```
