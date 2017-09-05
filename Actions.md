@@ -27,4 +27,4 @@ The SendAction is one of the basic TLS-Attacker Actions. If it is executed it se
         <Record/>
     </records>
 </SendAction>
-```xml
+`
