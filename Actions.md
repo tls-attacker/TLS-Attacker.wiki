@@ -18,7 +18,7 @@ The Actions are described in more Detail below.
 *Note: You can also define your own Actions and use them with TLS-Attacker*
 ##SendAction
 The SendAction is one of the basic TLS-Attacker Actions. If it is executed it sends a List of predefined Messages/Records.
-`
+```xml
 <SendAction>
     <messages>
         <ClientHello/>
@@ -27,4 +27,4 @@ The SendAction is one of the basic TLS-Attacker Actions. If it is executed it se
         <Record/>
     </records>
 </SendAction>
-`
+```xml
