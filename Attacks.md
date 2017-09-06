@@ -80,13 +80,14 @@ Be aware that this test can easily produce false positives, because some impleme
 //TODO Update Output
 In Botan 1.11.30 version you would see:
 ```bash
-14:06:07.675 [main] CONSOLE_OUTPUT de.rub.nds.tlsattacker.attacks.impl.PaddingOracleAttack - localhost:4433, Vulnerable (?), more messages found, recheck in debug mode: [
+11:32:27 [main] INFO  de.rub.nds.tlsattacker.attacks.impl.PaddingOracleAttacker - 127.0.0.1, Vulnerable (?), more messages found, recheck in debug mode: [de.rub.nds.tlsattacker.core.protocol.message.AlertMessage@927b
 ALERT message:
-  Level: FATAL
-  Description: DECODE_ERROR, 
+  Level: AlertLevel{value=FATAL}
+  Description: AlertDescription{value=DECODE_ERROR}, de.rub.nds.tlsattacker.core.protocol.message.AlertMessage@925d
 ALERT message:
-  Level: FATAL
-  Description: BAD_RECORD_MAC]
+  Level: AlertLevel{value=FATAL}
+  Description: AlertDescription{value=BAD_RECORD_MAC}]
+11:32:27 [main] INFO  de.rub.nds.tlsattacker.attacks.Main - Vulnerable:true
 ```
 However, this does not mean the library is vulnerable. The library responds with DECODE_ERROR if there are not enough bytes to decrypt and process.
 
