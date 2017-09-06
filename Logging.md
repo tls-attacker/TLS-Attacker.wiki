@@ -16,9 +16,9 @@ or
 ```
 The following log levels are available: ALL, DEBUG, ERROR, FATAL, INFO, OFF, TRACE, WARN
 
-TLS-Attacker also provides the ability to log all executed Workflows in a folder. You can access this feature with the client and server example application from commandline:
+TLS-Attacker also provides the ability to log all executed Workflows in a folder or file. You can access this feature with the client and server example application from commandline:
 ```bash
--workflow_output [folder]
+-workflow_output [folder/file]
 ```
 or for all other applications by changing the workflowOutput value in the config file. For further references see check the Wiki page about the Config.
 ```bash
