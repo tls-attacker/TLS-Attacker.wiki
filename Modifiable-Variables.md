@@ -161,3 +161,9 @@ Here, we XOR the original value with the xor value, starting with the startPosit
         <subtrahend>01</subtrahend>
     </byteSubtractModification>
 ```
+
+## String
+- Explicit:
+<stringExplicitValueModification>
+    <explicitValue>replacedString</explicitValue>
+</stringExplicitValueModification>
