@@ -28,7 +28,7 @@ The Heartbleed attack exploits a buffer overread in the Heartbeat message proces
 
 You can check the attack with:
 ```bash
-$ java -jar Attacks.jar heartbleed -connect [host]:[port]
+$ java -jar Attacks.jar heartbleed
 ```
 
 If the server responds with a Heartbeat response, it is vulnerable.
@@ -49,7 +49,7 @@ If an implementation accepts elliptic curve points from an elliptic curve with a
 
 You can check your implementation with the following command:
 ```bash
-$ java -jar Attacks.jar invalid_curve -connect [host]:[port]
+$ java -jar Attacks.jar invalid_curve
 ```
 TLS-Attacker attempts to send invalid points to the server and perform a valid handshake. If this is possible and the implementation accepts the invalid point, your implementation is vulnerable. Otherwise, the implementation rejects the incoming point and it is not vulnerable.
 
