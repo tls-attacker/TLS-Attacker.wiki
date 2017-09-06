@@ -104,7 +104,7 @@ Java is not the perfect language for executing timing measurements...but it is s
 
 You can use TLS-Attacker to test whether your implementation is vulnerable to this attack:
 ```bash
-$ java -jar Attacks.jar -loglevel ERROR lucky13
+$ java -jar Attacks.jar lucky13 -connect localhost:4433
 ```
 TLS-Attacker per default sends 2 different Application messages and measures the servers response times. Both messages have the same length: 18 blocks. The first message contains one 0x00 padding byte. The second message contains 256 0xFF padding bytes (this scenario corresponds to the Distinguishing Attack from Section 3 in the Lucky 13 paper). The measurement is executed 100 times and at the end, you can see the median values (provided in nanoseconds):
 ```bash
