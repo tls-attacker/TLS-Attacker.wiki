@@ -1,4 +1,10 @@
-For execution of specific tests you need to rely on the resources provided with TLS-Attacker. For this purpose, the best way to use TLS-Attacker is to download (or clone) the project source files and compile it with these commands: 
+For execution of specific tests you need to rely on the resources provided with TLS-Attacker. TLS-Attacker is dependent on our ModifiableVariable package which is currently not available in the maven central repository. You can grab a copy by running:
+```bash
+$ git clone https://github.com/RUB-NDS/ModifiableVariable.git
+$ cd ModifiableVariable
+$ ./mvnw clean install
+```
+The best way to use TLS-Attacker is to download (or clone) the project source files and compile it with these commands: 
 ```bash
 $ cd TLS-Attacker
 $ ./mvnw clean package
