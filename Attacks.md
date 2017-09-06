@@ -1,4 +1,4 @@
-TLS-Attacker ships with an Attack module, which allows one to test for specific attacks against TLS implementations, or even to execute the whole attacks and extract confidential data.
+TLS-Attacker ships with an Attack application, which allows one to test for specific attacks against TLS implementations, or even to execute the whole attacks and extract confidential data.
 
 # Bleichenbacher Attack
 Bleichenbacher attack allows one to decrypt the premaster secret (and thus the TLS connection secrets). It is applicable to implementations responding with different error messages, depending on the decrypted PKCS#1 message validity.
