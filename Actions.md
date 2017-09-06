@@ -5,6 +5,7 @@ A WorkflowTrace as implemented in TLS-Attacker consists of multiple Actions. The
 - RenegotiationAction
 - ResetConnectionAction
 - WaitingAction
+- DeactivateEncryptionAction
 - ChangeCipherSuiteAction
 - ChangeClientRandomAction
 - ChangeCompressionAction
@@ -12,7 +13,7 @@ A WorkflowTrace as implemented in TLS-Attacker consists of multiple Actions. The
 - ChangePreMasterSecretAction
 - ChangeProtocolVersionAction
 - ChangeServerRandomAction
-- DeactivateEncryptionAction
+
 
 The Actions are described in more Detail below.
 *Note: You can also define your own Actions and use them with TLS-Attacker*
@@ -57,4 +58,57 @@ The GenericReceive Action is a special form of the ReceiveAction. In this action
 or 
 ```xml
 <GenericReceive/>
+```
+# RenegotiationAction
+The RenegotiationAction is used to tell TLS-Attacker that the messages you are going to be sending are meant to be treated as a Renegotiation. When executed this action resets the hash that is calculated over all already send/received messages.
+```xml
+<RenegotiationAction/>
+```
+# ResetConnectionAction
+The ResetConnectionAction allows you to define multiple (related) Handshakes in a single WorkflowTrace. When executed the Connection on the lower layer is closed, the RecordLayer cipher is deactivated, the hash over all already send and received messages is reset and the lower layer connection is reinitialized. All other values which were written in the context from previous connections are preserved. This Action is for example used to create session resumption Workflows. 
+```xml
+<ResetConnection/>
+```
+# WaitAction
+With this Action you can instruct TLS-Attacker to pause the execution for a specified number of ms.
+```xml
+<Wait>
+    <time>10000</time>
+</Wait>
+```
+# DeactivateEncryptionAction
+This action deactivates the encryption in the RecordLayer (if it was active).
+```xml
+<DeactivateEncryptionAction/>
+```
+# Context Actions
+TLS-Attacker currently implements multiple actions which modify values which are stored in the context. Those actions are (probably) mostly useful for fuzzing purposes.
+```xml
+<ChangeProtocolVersionAction>
+    <newValue>SSL3</newValue>
+</ChangeProtocolVersionAction>
+
+<ChangeServerRandomAction>
+    <newValue>77 77 77 77 77</newValue>
+</ChangeServerRandomAction>
+
+<ChangeCipherSuiteAction>
+    <newValue>TLS_RSA_WITH_AES_128_CBC_SHA</newValue>
+</ChangeCipherSuiteAction>
+
+<ChangeClientRandomAction>
+    <newValue>00 11 22 33</newValue>
+</ChangeClientRandomAction>
+
+<ChangeCompressionAction>
+    <newValue>LZS</newValue>
+</ChangeCompressionAction>
+
+<ChangeMasterSecretAction>
+    <newValue>00 22 44 66 44</newValue>
+</ChangeMasterSecretAction>
+
+<ChangePreMasterSecretAction>
+    <newValue>33 66 55 44</newValue>
+</ChangePreMasterSecretAction>
 ```
