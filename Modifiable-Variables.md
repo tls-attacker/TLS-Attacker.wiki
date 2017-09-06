@@ -164,6 +164,8 @@ Here, we XOR the original value with the xor value, starting with the startPosit
 
 ## String
 - Explicit:
+```xml
 <stringExplicitValueModification>
     <explicitValue>replacedString</explicitValue>
 </stringExplicitValueModification>
+```
