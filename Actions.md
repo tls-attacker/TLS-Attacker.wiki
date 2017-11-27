@@ -17,7 +17,7 @@ A WorkflowTrace as implemented in TLS-Attacker consists of multiple Actions. The
 
 The Actions are described in more Detail below.
 *Note: You can also define your own Actions and use them with TLS-Attacker*
-## SendAction
+## Send
 The SendAction is one of the basic TLS-Attacker Actions. If it is executed it sends a List of predefined Messages/Records.
 ```xml
 <Send>
