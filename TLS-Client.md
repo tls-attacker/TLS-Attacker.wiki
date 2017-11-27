@@ -43,7 +43,7 @@ A simple ECDHE RSA protocol flow definition would look like this:
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <workflowTrace>
-    <SendAction>
+    <Send>
         <messages>
             <ClientHello>
                 <extensions>
@@ -52,8 +52,8 @@ A simple ECDHE RSA protocol flow definition would look like this:
                 </extensions>
             </ClientHello>
         </messages>
-    </SendAction>
-    <ReceiveAction>
+    </Send>
+    <Receive>
         <expectedMessages>
             <ServerHello>
                 <extensions>
@@ -64,27 +64,32 @@ A simple ECDHE RSA protocol flow definition would look like this:
             <ECDHEServerKeyExchange/>
             <ServerHelloDone/>
         </expectedMessages>
-    </ReceiveAction>
-    <SendAction>
+    </Receive>
+    <Send>
         <messages>
             <ECDHClientKeyExchange/>
             <ChangeCipherSpec/>
             <Finished/>
         </messages>
-    </SendAction>
-    <ReceiveAction>
+    </Send>
+    <Receive>
         <expectedMessages>
             <ChangeCipherSpec/>
             <Finished/>
         </expectedMessages>
-    </ReceiveAction>
+    </Receive>
+    <Send>
+        <messages>
+            <Application/>
+        </messages>
+    </Send>
 </workflowTrace>
 ```
 
 If you want to duplicate a specific insert specific message, for example insert a second ECDHClientKeyExchange message, just modify the XML protocol flow like this:
 ```xml
 <workflowTrace>
-    <SendAction>
+    <Send>
         <messages>
             <ClientHello>
                 <extensions>
@@ -93,8 +98,8 @@ If you want to duplicate a specific insert specific message, for example insert 
                 </extensions>
             </ClientHello>
         </messages>
-    </SendAction>
-    <ReceiveAction>
+    </Send>
+    <Receive>
         <expectedMessages>
             <ServerHello>
                 <extensions>
@@ -105,31 +110,34 @@ If you want to duplicate a specific insert specific message, for example insert 
             <ECDHEServerKeyExchange/>
             <ServerHelloDone/>
         </expectedMessages>
-    </ReceiveAction>
-    <SendAction>
+    </Receive>
+    <Send>
         <messages>
             <ECDHClientKeyExchange/>
             <ECDHClientKeyExchange/>
             <ChangeCipherSpec/>
             <Finished/>
         </messages>
-    </SendAction>
-    <ReceiveAction>
+    </Send>
+    <Receive>
         <expectedMessages>
             <ChangeCipherSpec/>
             <Finished/>
         </expectedMessages>
-    </ReceiveAction>
+    </Receive>
+    <Send>
+        <messages>
+            <Application/>
+        </messages>
+    </Send>
 </workflowTrace>
 ```
 When running the client with this configuration, you can see it issues two ECDHClientKeyExchange messages and sends them to the server.
 
-To have a good template for TLS protocol flows, you can execute the TLS client with one of the predefined workflow types and output the TLS protocol flow into a file:
+To have a good template for TLS protocol flows, you can use the provided TraceUtil. You can run with the the following command to generate the same WorkflowTrace:
 ```bash
-$ java -jar TLS-Attacker-1.2.jar client -workflow_output /tmp/flow.xml
+$ java -jar TraceTool.jar -running_mode CLIENT -cipher TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA -workflow_trace_type FULL
 ```
-Such a TLS worklow output contains many additional data (e.g., original values for crypto parameters and secrets), but you can safely use this configuration file. If you want to get a cleaner version of the WorkflowTrace you can use the config in `resources/ComnmonConfigs/stripTraces.config`.
-
 ## Custom Protocol Messages
 The above given protocol modification just inserts a new ECDHClientKeyExchange message. It is however also possible to execute arbitrary modifications on message variables.
 
