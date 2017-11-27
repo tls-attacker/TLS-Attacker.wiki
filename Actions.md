@@ -1,18 +1,18 @@
 A WorkflowTrace as implemented in TLS-Attacker consists of multiple Actions. The following Actions are currently implemented in TLS-Attacker:
-- SendAction
-- ReceiveAction
-- GenericReceiveAction
-- RenegotiationAction
-- ResetConnectionAction
-- WaitingAction
-- DeactivateEncryptionAction
-- ChangeCipherSuiteAction
-- ChangeClientRandomAction
-- ChangeCompressionAction
-- ChangeMasterSecretAction
-- ChangePreMasterSecretAction
-- ChangeProtocolVersionAction
-- ChangeServerRandomAction
+- Send
+- Receive
+- GenericReceive
+- Renegotiation
+- ResetConnection
+- Wait
+- DeactivateEncryption
+- ChangeCipherSuite
+- ChangeClientRandom
+- ChangeCompression
+- ChangeMasterSecret
+- ChangePreMasterSecret
+- ChangeProtocolVersion
+- ChangeServerRandom
 - and many more!
 
 The Actions are described in more Detail below.
