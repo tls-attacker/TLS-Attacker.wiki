@@ -1,4 +1,4 @@
-TLS-Attacker ships with an Attack application, which allows one to test for specific attacks against TLS implementations, or even to execute the whole attacks and extract confidential data.
+TLS-Attacker ships with an attack application, which allows one to test for specific attacks against TLS implementations, or even to execute the whole attacks and extract confidential data.
 
 # Bleichenbacher Attack
 Bleichenbacher attack allows one to decrypt the premaster secret (and thus the TLS connection secrets). It is applicable to implementations responding with different error messages, depending on the decrypted PKCS#1 message validity.
@@ -7,11 +7,20 @@ TLS-Attacker allows one to automatically send differently formatted PKCS#1 encry
 ```bash
 $ java -jar Attacks.jar bleichenbacher -connect [host]:[port]
 ```
-In case the server responds with different error messages, it is most likely vulnerable.
+In case the server responds with different error messages, it is most likely vulnerable. The following example provides an example of a vulnerable server detection output:
+```bash
+14:12:42 [main] CONSOLE attacks.impl.Attacker - A server is considered vulnerable to this attack if it responds differently to the test vectors.
+14:12:42 [main] CONSOLE attacks.impl.Attacker - A server is considered secure if it always responds the same way.
+14:12:49 [main] CONSOLE attacks.impl.Attacker - Found a difference in responses in the Complete TLS protocol flow with CCS and Finished messages.
+14:12:49 [main] CONSOLE attacks.impl.Attacker - The server seems to respond with different record contents.
+14:12:49 [main] INFO  attacks.Main - Vulnerable:true
+```
+In this case TLS-Attacker identified that sending different PKCS#1 messages results in different server responses (the record contents are different).
 
 With the `-type FULL` parameter you can specify a higher number of test queries.
 
 The `bleichenbacher` command supports the following parameters:
+```bash
 -config
 -cipher
 -connect
@@ -19,8 +28,11 @@ The `bleichenbacher` command supports the following parameters:
 -signature
 -signature_length
 -version
+```
 
-Further information on the Attack can be found here: http://web-in-security.blogspot.de/2014/08/old-attacks-on-new-tls-implementations.html
+Further information on the attack can be found here: http://web-in-security.blogspot.de/2014/08/old-attacks-on-new-tls-implementations.html
+
+Recent TLS-Attacker implementation also contains checks for different variations as described in the ROBOT attack: https://robotattack.org/
 
 
 # Heartbleed
@@ -39,13 +51,15 @@ $ java -jar Attacks.jar heartbleed -connect [host]:[port] -payload_length 20
 ```
 
 Addtionally, the following parameters are supported:
+```bash
 -cipher
 -config
 -server_name
 -version
+```
 
 # Invalid Curve Attack
-If an implementation accepts elliptic curve points from an elliptic curve with a small order, it can be attacked with an invalid curve attack and the servers private key can be extracted. 
+If an implementation accepts elliptic curve points from an invalid elliptic curve, it can be attacked with an invalid curve attack and the servers private key can be extracted. 
 
 You can check your implementation with the following command:
 ```bash
@@ -56,6 +70,7 @@ TLS-Attacker attempts to send invalid points to the server and perform a valid h
 Further information about the attack can be found here: http://web-in-security.blogspot.de/2015/09/practical-invalid-curve-attacks.html
 
 Additionally the `invalid_curve` command support the following parameters:
+```bash
 -additional_equations
 -cipher
 -config
@@ -66,6 +81,7 @@ Additionally the `invalid_curve` command support the following parameters:
 -server_name
 -server_type
 -version
+```
 
 # Padding Oracle Attack
 TLS standardized the MAC-then-Pad-then-Encrypt concept to secure symmetric CBC ciphertexts. It is of a huge importance to correctly check the CBC padding and always validate the MAC. Otherwise, the attacker could apply padding oracle attacks. See the original paper from Vaudenay (https://www.iacr.org/archive/eurocrypt2002/23320530/cbc02_e02d.pdf) or the Lucky13 paper for more details (http://www.isg.rhul.ac.uk/tls/Lucky13.html). If your implementation responds with different error messages depending on the padding validity, it can be vulnerable to the attack.
@@ -75,28 +91,23 @@ You can check whether your implementation is vulnerable to this attack with:
 ```bash
 $ java -jar Attacks.jar padding_oracle -connect [host]:[port]
 ```
-Be aware that this test can easily produce false positives, because some implementations directly reject the message before decryption, as soon as they found there are not enough bytes to validate the MAC. This is, for example, the case of Botan 1.11.30.
 
-//TODO Update Output
-In Botan 1.11.30 version you would see:
+An output for a secure implementation can look as follows:
 ```bash
-11:32:27 [main] INFO  de.rub.nds.tlsattacker.attacks.impl.PaddingOracleAttacker - 127.0.0.1, Vulnerable (?), more messages found, recheck in debug mode: [de.rub.nds.tlsattacker.core.protocol.message.AlertMessage@927b
-ALERT message:
-  Level: AlertLevel{value=FATAL}
-  Description: AlertDescription{value=DECODE_ERROR}, de.rub.nds.tlsattacker.core.protocol.message.AlertMessage@925d
-ALERT message:
-  Level: AlertLevel{value=FATAL}
-  Description: AlertDescription{value=BAD_RECORD_MAC}]
-11:32:27 [main] INFO  de.rub.nds.tlsattacker.attacks.Main - Vulnerable:true
+14:24:55 [main] CONSOLE attacks.impl.Attacker - A server is considered vulnerable to this attack if it responds differently to the test vectors.
+14:24:55 [main] CONSOLE attacks.impl.Attacker - A server is considered secure if it always responds the same way.
+14:24:56 [main] CONSOLE attacks.impl.Attacker - The server shows no behaviour difference on the protocol / socket layer. The Server seems to be fine.
+14:24:56 [main] INFO  attacks.Main - Vulnerable:false
 ```
-However, this does not mean the library is vulnerable. The library responds with DECODE_ERROR if there are not enough bytes to decrypt and process.
 
-The `bleichenbacher` Attack offers the following parameters:
+The `padding_oracle` attack offers the following parameters:
+```bash
 -cipher
 -config
 -server_name
 -type
 -version
+```
 
 # Lucky 13
 The Lucky 13 attack exploits timing differences arising from processing TLS records encrypted with AES-CBC (http://www.isg.rhul.ac.uk/tls/Lucky13.html). 
@@ -134,6 +145,7 @@ A figure from a timing report analyzing Botan 1.11.33 clearly shows the differen
 ![Scatter plot showing timing differences arising when procesing different CBC ciphertexts (in nanoseconds)](https://github.com/RUB-NDS/TLS-Attacker/blob/master/resources/figures/18-scatterplot-30-50.png)
 
 Additionally the `lucky13` command supports the following commands:
+```bash
 -block_size
 -block
 -cipher
@@ -144,9 +156,10 @@ Additionally the `lucky13` command supports the following commands:
 -paddings
 -server_name
 -version
+```
 
 # Poodle
-TLS-Attacker is able to test a Server for the Poodle Vulnerability as well as the TLS variant of Poodle. 
+TLS-Attacker is able to test a server for the Poodle Vulnerability as well as the TLS variant of Poodle. 
 (https://censys.io/blog/poodle) (https://www.imperialviolet.org/2014/12/08/poodleagain.html)
 In order to test a server for poodle one has to execute the `poodle` command.
 
@@ -165,11 +178,13 @@ This CVE describes a Padding Oracle vulnerability that was discovered using TLS-
 java -jar Attacks.jar cve20162107 -connect [host]:[port]
 ```
 Additionally the `cve20162107` command supports the following commands:
+```bash
 -cipher
 -config
 -connect
 -server_name
 -versions
+```
 
 # Early CCS
 With TLS-Attacker it is easy to check if a Server is vulnerable to the Early CCS vulernability(https://www.imperialviolet.org/2014/06/05/earlyccs.html).
