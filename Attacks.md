@@ -110,6 +110,13 @@ The `padding_oracle` attack offers the following parameters:
 ```
 
 # Lucky 13
+
+***
+
+_**NOTE: The Lucky13 is currently disabled. We will probably reintroduce this feature in a future version **_
+
+***
+
 The Lucky 13 attack exploits timing differences arising from processing TLS records encrypted with AES-CBC (http://www.isg.rhul.ac.uk/tls/Lucky13.html). 
 
 Java is not the perfect language for executing timing measurements...but it is still ok to execute these tests.
