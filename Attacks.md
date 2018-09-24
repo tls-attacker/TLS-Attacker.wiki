@@ -109,62 +109,6 @@ The `padding_oracle` attack offers the following parameters:
 -version
 ```
 
-# Lucky 13
-
-***
-
-_**NOTE: The Lucky13 is currently disabled. We will probably reintroduce this feature in a future version **_
-
-***
-
-The Lucky 13 attack exploits timing differences arising from processing TLS records encrypted with AES-CBC (http://www.isg.rhul.ac.uk/tls/Lucky13.html). 
-
-Java is not the perfect language for executing timing measurements...but it is still ok to execute these tests.
-
-You can use TLS-Attacker to test whether your implementation is vulnerable to this attack:
-```bash
-$ java -jar Attacks.jar lucky13 -connect localhost:4433
-```
-TLS-Attacker per default sends 2 different Application messages and measures the servers response times. Both messages have the same length: 18 blocks. The first message contains one 0x00 padding byte. The second message contains 256 0xFF padding bytes (this scenario corresponds to the Distinguishing Attack from Section 3 in the Lucky 13 paper). The measurement is executed 100 times and at the end, you can see the median values (provided in nanoseconds):
-```bash
-Lucky13Attack - Padding: 0
-Lucky13Attack - Median: 416520
-Lucky13Attack - Padding: 255
-Lucky13Attack - Median: 412731
-```
-Processing of the message with a 0x00 byte takes longer because the server needs to validate HMAC over more plaintext bytes.
-
-More comprehensive tests can be executed with statistic tools and a few TLS-Attacker parameters:
-* measurements: Number of timing measurements
-* blocks: Number of blocks to encrypt. Default is set to 18, the value from the Lucky 13 paper, Section 3
-* paddings: Paddings to check for differences, column separated. Default is set to 0,255
-* mona_file: File output for Mona timing lib to execute further analyses (https://github.com/seecurity/mona-timing-report).
-
-For example, you can use the following command:
-```bash
-java -jar Attacks.jar lucky13 -connect [host]:[port] -mona_file /tmp/lucky13.txt -measurements 2000
-```
-TLS-Attacker then executes 2000 measurements with the tested server and writes the output to /tmp/lucky13.txt-0-255. You can then start Mona timing reporting library with the following command to generate a report:
-```bash
-java -jar Attacks.jar lucky13 -connect [host]:[port] --inputFile=/tmp/lucky13.txt-0-255 --name=lucky13-0-255 --lowerBound=0.3 --upperBound=0.5
-```
-A figure from a timing report analyzing Botan 1.11.33 clearly shows the differences in processing times (in nanoseconds):
-![Scatter plot showing timing differences arising when procesing different CBC ciphertexts (in nanoseconds)](https://github.com/RUB-NDS/TLS-Attacker/blob/master/resources/figures/18-scatterplot-30-50.png)
-
-Additionally the `lucky13` command supports the following commands:
-```bash
--block_size
--block
--cipher
--config
--connect
--measurements
--mona_file
--paddings
--server_name
--version
-```
-
 # Poodle
 TLS-Attacker is able to test a server for the Poodle Vulnerability as well as the TLS variant of Poodle. 
 (https://censys.io/blog/poodle) (https://www.imperialviolet.org/2014/12/08/poodleagain.html)
@@ -199,15 +143,5 @@ An example test for the vulnerability can be executed with:
 ```bash
 java -jar Attacks.jar early_ccs -connect [host]:[port]
 ```
-
-
-# Winshock
-TLS-Attacker is able to execute the Winshock Exploit if you provide it with a defined Signature.
-Example:
-
-```bash
-java -jar Attacks.jar winshock -connect [host]:[port] -signature 0x1234
-```
-
 
 **Please always check the code and debug messages before submitting bugs.**
