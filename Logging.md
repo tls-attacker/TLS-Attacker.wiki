@@ -34,20 +34,19 @@ Your log4j configuration file may look like this:
 <Configuration status="WARN">
     <Appenders>
         <Console name="Console" target="SYSTEM_OUT">
-			<PatternLayout pattern="%highlight{%d{HH:mm:ss}{GMT+0} [%t] %-5level: %c{1} - %msg%n%throwable}"/>
+            <PatternLayout pattern="%highlight{%d{HH:mm:ss}{GMT+0} [%t] %-5level: %c{1} - %msg%n%throwable}"/>
         </Console>
         <Console name="Info" target="SYSTEM_OUT">
-			<PatternLayout pattern="%highlight{%d{HH:mm:ss}{GMT+0} [%t] %-5level: %c{1}} - %msg%n%highlight{%throwable}"/>
+	    <PatternLayout pattern="%highlight{%d{HH:mm:ss}{GMT+0} [%t] %-5level: %c{1}} - %msg%n%highlight{%throwable}"/>
         </Console>
         <Console name="Direct" target="SYSTEM_OUT">
-			<PatternLayout pattern="%msg%n"/>
+            <PatternLayout pattern="%msg%n"/>
         </Console>
     </Appenders>
     <Loggers>
-		<Logger name="DirectLOgger" level="ALL">
-			<AppenderRef ref="Direct"/>
-		</Logger>
-        
+	<Logger name="DirectLOgger" level="ALL">
+	    <AppenderRef ref="Direct"/>
+	</Logger>
         <Logger name="de.rub.nds.tlsattacker.core.protocol.handler" level="INFO"/>
         <Logger name="de.rub.nds.tlsattacker.core.protocol.message" level="INFO"/>
         <Logger name="de.rub.nds.tlsattacker.core.protocol.parser" level="DEBUG"/>
