@@ -21,9 +21,11 @@
 - CBC padding oracle attack on Botan.[ CVE-2015-7824](https://botan.randombit.net/security.html). Presented in the paper *Systematic fuzzing and testing of TLS libraries* by Somorovsky
 - CBC padding oracle attack on MatrixSSL.[ Access Violation on Malicious TLS Record](https://github.com/matrixssl/matrixssl/blob/master/CHANGES.md#access-violation-on-malicious-tls-record). Presented in the paper *Systematic fuzzing and testing of TLS libraries* by Somorovsky
 - Failure to enforce X.509 name constraints on alternative names. https://botan.randombit.net/security.html. Presented in the thesis *On the Security of TLS Client Certificate Authentication* by Korth
+- MatrixSSL CBC padding oracle vulnerability. Presented in the paper *TLS-Anvil: Adapting Combinatorial Testing for TLS Libraries* by Maehren et al. CVE-2022-23809
 
 ## DoS vulnerabilities
 - CVE2022-2576, CVE-2023-21835, and CVE-2022-34293. Allows remote attackers to cause a denial of service via DTLS. Presented in the paper *Exploring the Unknown DTLS Universe: Analysis of the DTLS Server Ecosystem on the Internet* by Erinola et al.
+- A DoS parsing bug in the MatrixSSL TLS 1.3 client. Presented in the paper *TLS-Anvil: Adapting Combinatorial Testing for TLS Libraries* by Maehren et al.
 
 ## State machine vulnerabilities
 - State machine vulnerability enabling client-authentication bypass in Java Secure Socket Extension (JSSE). CVE-2020-2655 (https://nvd.nist.gov/vuln/detail/CVE-2020-2655). Presented in the paper *Analysis of DTLS Implementations Using Protocol State Fuzzing* by Fiterau-Brostean et al.
