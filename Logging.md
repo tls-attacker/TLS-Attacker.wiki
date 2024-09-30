@@ -49,7 +49,7 @@ Your log4j configuration file may look like this:
 	<Logger name="com.openpojo.log.LoggerFactory" level="Off">
 		<AppenderRef ref="Direct"/>	
 	</Logger>
-        <Logger name="de.rub.nds.tlsattacker.core.protocol.parser level="DEBUG"/>
+        <Logger name="de.rub.nds.tlsattacker.core.protocol.parser" level="DEBUG"/>
         <Root level="INFO">
             <AppenderRef ref="DEBUG"/>
         </Root>
