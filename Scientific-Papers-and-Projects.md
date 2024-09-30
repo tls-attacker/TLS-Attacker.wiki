@@ -2,6 +2,8 @@ The basic concepts behind TLS-Attacker and several attacks are described in the 
 - Juraj Somorovsky. Systematic Fuzzing and Testing of TLS Libraries. ACM CCS'16. https://www.nds.rub.de/research/publications/systematic-fuzzing-and-testing-tls-libraries
 
 TLS-Attacker was furthermore used in the following scientific papers:
+- Tibor Jager, Jörg Schwenk, Juraj Somorovsky. On the Security of TLS 1.3 and QUIC Against Weaknesses in PKCS#1 v1.5 Encryption. ACM CCS'15
+- Tibor Jager, Jörg Schwenk, Juraj Somorovsky. Practical Invalid Curve Attacks on TLS-ECDH. ESORICS'15
 - Yuan Xiao, Mengyuan Li, Sanchuan Chen, and Yinqian Zhang. 2017. STACCO:
 Differentially Analyzing Side-Channel Traces for Detecting SSL/TLS Vulnerabilities in Secure Enclaves. In Proceedings of the 2017 ACM SIGSAC Conference on
 Computer and Communications Security (CCS ’17). 
@@ -11,8 +13,6 @@ and Execution Framework. In Testing Software and System
 - Josip Bozic, Kristoffer Kleine, Dimitris E. Simos, and Franz Wotawa. 2017.
 Planning-Based Security Testing of the SSL/TLS Protocol. In 2017 IEEE International Conference on Software Testing, Verification and Validation Workshops
 (ICSTW)
-- Hanno Böck, Juraj Somorovsky, and Craig Young. 2018. Return Of Bleichenbacher’s Oracle Threat (ROBOT). In 27th USENIX Security Symposium, USENIX
-Security 2018
 - Dimitris E. Simos, Josip Bozic, Bernhard Garn, Manuel Leithner, Feng Duan,
 Kristoffer Kleine, Yu Lei, and Franz Wotawa. 2019. Testing TLS using planning-
 based combinatorial methods and execution framework. Software Quality Journal
@@ -98,3 +98,10 @@ on Research in Computer Security (ESORICS)
 - Martin Dunsche, Marcel Maehren, Nurullah Erinola, Robert Merget, Nicolai Bissantz, Juraj Somorovsky, and Jörg Schwenk. 2024. With Great Power Come Great
 Side Channels: Statistical Timing Side-Channel Analyses with Bounded Type-1
 Errors. In 33rd USENIX Security Symposium, USENIX Security 2024
+
+TLS-Attacker was used in the following projects:
+- Quellcode-basierte Untersuchung von kryptographisch relevanten Aspekten der OpenSSL-Bibliothek. https://www.bsi.bund.de/DE/Publikationen/Studien/OpenSSL-Bibliothek/opensslbibliothek.html
+- Entwicklung einer sicheren Kryptobibliothek. https://www.bsi.bund.de/DE/Themen/Kryptografie_Kryptotechnologie/Kryptografie/Kryptobibliothek/kryptobibliothek_node.html
+- Secure Websites and Content Management Systems (SIWECOS). https://siwecos.de/en/
+- Future Trust. https://pilots.futuretrust.eu/
+- KoTeBi. https://www.kotebi.de/en/
