@@ -255,7 +255,7 @@ When using this value in the protocol flow, the `publicKeyLength` value will be 
             </publicKeyLength>
         </ECDHClientKeyExchange>
 ```
-**IMPORTANT: Do not try to insert your Modifications into the originalValue's you see in the Handshake. TLS-Attacker will overwrite your values and you will see no effekt. You should modify the Handshake exclusively by adding Modifications or by add/removing things.  **
+**IMPORTANT**: Do not try to insert your Modifications into the originalValue's you see in the Handshake. TLS-Attacker will overwrite your values and you will see no effekt. You should modify the Handshake exclusively by adding Modifications or by add/removing things.  **
 
 Similar modifications can be performed for other fields in the ClientKeyExchange message, like `fragmentLength` or `length`. Note that `serverPublicKeyX` and `serverPublicKeyY` are of type BigInteger and thus need other modifications, e.g.:
 ```xml
