@@ -30,46 +30,31 @@ java -Dlog4j.configurationFile=path/to/log4j2.xml -jar TLS-Client.jar -connect g
 ```
 Your log4j configuration file may look like this:
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
 <Configuration status="WARN">
     <Appenders>
         <Console name="Console" target="SYSTEM_OUT">
-            <PatternLayout pattern="%highlight{%d{HH:mm:ss}{GMT+0} [%t] %-5level: %c{1} - %msg%n%throwable}"/>
+			<ExtendedPatternLayout pattern="%highlight{%d{HH:mm:ss}{GMT+0} [%t] %-5level: %c{1} - %msg%n%throwable}"/>
         </Console>
         <Console name="Info" target="SYSTEM_OUT">
-	    <PatternLayout pattern="%highlight{%d{HH:mm:ss}{GMT+0} [%t] %-5level: %c{1}} - %msg%n%highlight{%throwable}"/>
+			<ExtendedPatternLayout pattern="%highlight{%d{HH:mm:ss}{GMT+0} [%t] %-5level: %c{1}} - %msg%n%highlight{%throwable}"/>
         </Console>
         <Console name="Direct" target="SYSTEM_OUT">
-            <PatternLayout pattern="%msg%n"/>
+			<ExtendedPatternLayout pattern="%msg%n"/>
         </Console>
     </Appenders>
     <Loggers>
-	<Logger name="DirectLOgger" level="ALL">
-	    <AppenderRef ref="Direct"/>
+	<Logger name="DirectLogger" level="ALL">
+		<AppenderRef ref="Direct"/>
 	</Logger>
-        <Logger name="de.rub.nds.tlsattacker.core.protocol.handler" level="INFO"/>
-        <Logger name="de.rub.nds.tlsattacker.core.protocol.message" level="INFO"/>
-        <Logger name="de.rub.nds.tlsattacker.core.protocol.parser" level="DEBUG"/>
-        <Logger name="de.rub.nds.tlsattacker.core.protocol.preparator" level="INFO"/>
-        <Logger name="de.rub.nds.tlsattacker.core.protocol.serializer" level="DEBUG"/>
-        <Logger name="de.rub.nds.tlsattacker.core.record.cipher" level="INFO"/>
-        <Logger name="de.rub.nds.tlsattacker.core.record.compressor" level="INFO"/>
-        <Logger name="de.rub.nds.tlsattacker.core.record.crypto" level="INFO"/>
-        <Logger name="de.rub.nds.tlsattacker.core.record.layer" level="INFO"/>
-        <Logger name="de.rub.nds.tlsattacker.core.record.parser" level="DEBUG"/>
-        <Logger name="de.rub.nds.tlsattacker.core.record.preparator" level="INFO"/>
-        <Logger name="de.rub.nds.tlsattacker.core.record.serializer" level="DEBUG"/>
-        <Logger name="de.rub.nds.tlsattacker.core.workflow" level="INFO"/>
-        <Logger name="de.rub.nds.tlsattacker.core.workflow.action" level="INFO"/>
-        <Logger name="de.rub.nds.tlsattacker.core.config" level="INFO"/>
-        <Logger name="de.rub.nds.tlsattacker.core.state" level="INFO"/>
-        <Logger name="de.rub.nds.tlsattacker.core.constants" level="INFO"/>
-        <Logger name="de.rub.nds.modifiablevariable" level="INFO"/>
+	<Logger name="com.openpojo.log.LoggerFactory" level="Off">
+		<AppenderRef ref="Direct"/>	
+	</Logger>
+        <Logger name="de.rub.nds.tlsattacker.core.protocol.parser level="DEBUG"/>
         <Root level="INFO">
-            <AppenderRef ref="Info"/>
+            <AppenderRef ref="DEBUG"/>
         </Root>
     </Loggers>
 </Configuration>
 ```
 
-This example sets the parser logger and serializer logger to the DEBUG level, which shows you how TLS-Attacker parsed incoming messages and how its outgoing messages were assembled.
+This example sets the parser logger to the DEBUG level, which shows you how TLS-Attacker parsed incoming messages.
