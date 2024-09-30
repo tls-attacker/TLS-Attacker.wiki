@@ -1,4 +1,0 @@
-TLS-Attacker offers full control over the Record fragmentation. Per default you do not need to specify the Records you want to send in you workflow. However the Config offers more control over the RecordLayer. 
-Currently TLS-Attacker supports two kinds of Records: Records and BlobRecords. 
-
-Records are the normal TLS Records, while BlobRecords represent raw binary data. TLS-Attacker will always try to parse incoming Data into Records. If this fails, it will return the received data inside of a BlobRecord. Each record has a field: `maxRecordLengthConfig` which defines how many bytes TLS-Attacker will place inside this specific record before continuing with the next record.
